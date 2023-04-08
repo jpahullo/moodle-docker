@@ -1,0 +1,25 @@
+# To copy as "local.yml"
+version: "2"
+services:
+    webserver:
+        volumes:
+            - "${MOODLE_DOCKER_MOODLE_WWWROOT}:/var/www/html"
+            - "${MOODLE_DOCKER_MOODLE_DATAROOT}/moodledata:/var/www/moodledata"
+            - "${MOODLE_DOCKER_MOODLE_DATAROOT}/phpunitdata:/var/www/phpunitdata"
+            - "${MOODLE_DOCKER_MOODLE_DATAROOT}/behatdata:/var/www/behatdata"
+            - "${MOODLE_DOCKER_MOODLE_DATAROOT}/behatfaildumps:/var/www/behatfaildumps"
+            - "/etc/timezone:/etc/timezone:ro"
+            - "/etc/localtime:/etc/localtime:ro"
+        environment:
+            XDEBUG_MODE: develop,debug
+            XDEBUG_CONFIG:
+                ide_key=phpstorm
+                discover_client_host=1
+                client_host=host.docker.internal
+                start_with_request=yes
+            PHP_IDE_CONFIG:
+                serverName=moodle-local
+
+    db:
+        volumes:
+            - "${MOODLE_DOCKER_MOODLE_DATAROOT}/mysqldata:/var/lib/mysql"
