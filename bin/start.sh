@@ -12,7 +12,7 @@ fi
 
 if [ ! -f "$MOODLE_DOCKER_WWWROOT/config.php" ];
 then
-  cp "$thisdir"/config.docker-template.php "$MOODLE_DOCKER_WWWROOT/config.php"
+  cp "$thisdir"/../config.docker-template.php "$MOODLE_DOCKER_WWWROOT/config.php"
 fi
 
 "$thisdir"/moodle-docker-compose up -d
